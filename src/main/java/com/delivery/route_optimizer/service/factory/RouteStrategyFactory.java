@@ -23,20 +23,7 @@ public class RouteStrategyFactory {
                 ));
     }
 
-    public RouteOptimizationStrategy getStrategy(List<Order> orders) {
-
-        OptimizationType type = selectStrategy(orders);
-
-        return strategies.get(type);
-    }
-
     public RouteOptimizationStrategy getStrategy(OptimizationType type) {
         return strategies.get(type);
-    }
-
-    private OptimizationType selectStrategy(List<Order> orders) {
-        return orders.size() <= 6
-                ? OptimizationType.BRUTE_FORCE
-                : OptimizationType.GREEDY;
     }
 }
